@@ -1,6 +1,7 @@
 'use client';
 
 import { useEffect, useRef, useState } from 'react';
+import { preload } from 'react-dom';
 import { site, waLink } from '@/content/site';
 import s from './opening.module.css';
 
@@ -12,6 +13,8 @@ const D = 6000; // ms per slide
 
 export default function Opening({ slides }: { slides: Slide[] }) {
   const n = slides.length;
+  // Fetch the first picture early, ahead of the script, so it paints as soon as the page does.
+  if (slides[0]) preload(slides[0].img, { as: 'image', fetchPriority: 'high' });
   const [i, setI] = useState(0);
   const [paused, setPaused] = useState(false);
   const [hoverHold, setHoverHold] = useState(false);
@@ -34,8 +37,12 @@ export default function Opening({ slides }: { slides: Slide[] }) {
     mq.addEventListener('change', onMq);
     document.addEventListener('visibilitychange', onVis);
     onVis();
-    const ready = () => setEntered(true);
-    const pre = slides.map((sl, k) => { const im = new Image(); if (k === 0) { im.onload = ready; im.onerror = ready; } im.src = sl.img; return im; });
+    // The first picture loads first; the other slides wait until it has, so they do not compete for the phone's bandwidth.
+    const pre: HTMLImageElement[] = [];
+    const rest = () => slides.slice(1).forEach(sl => { const im = new Image(); im.src = sl.img; pre.push(im); });
+    let done = false;
+    const ready = () => { if (done) return; done = true; setEntered(true); rest(); };
+    if (slides[0]) { const im = new Image(); im.onload = ready; im.onerror = ready; im.src = slides[0].img; pre.push(im); }
     const rt = setTimeout(ready, 2500);
     return () => { clearTimeout(rt); pre.forEach(im => { im.onload = null; im.onerror = null; }); mq.removeEventListener('change', onMq); document.removeEventListener('visibilitychange', onVis); };
   }, [slides]);
@@ -98,7 +105,7 @@ export default function Opening({ slides }: { slides: Slide[] }) {
         </div>
 
         <div
-          className={`${s.stage} ${s.up} ${entered ? '' : s.pre}`}
+          className={`${s.stage} ${s.up}`}
           style={{ animationDelay: '.1s' }}
           role="region"
           aria-roledescription="carousel"
@@ -114,7 +121,7 @@ export default function Opening({ slides }: { slides: Slide[] }) {
               aria-hidden={k !== i} aria-label={`${k + 1} of ${n}: ${sl.name}`}>
               <div className={s.dev}>
                 <div className={`${s.art} ${sl.kind === 'photo' ? s.photo : `${s.cut} ${sl.kind === 'cut' ? '' : s[sl.kind]}`}`}
-                  role="img" aria-label={sl.alt} style={{ backgroundImage: `url('${sl.img}')` }} />
+                  role="img" aria-label={sl.alt} style={k === 0 || entered ? { backgroundImage: `url('${sl.img}')` } : undefined} />
               </div>
             </div>
           ))}
