@@ -28,8 +28,8 @@ export default function RootLayout({ children }: { children: React.ReactNode }) 
         <Header />
         <main id="main">{children}</main>
         <Footer />
-        {/* Vercel Web Analytics: page views only, no cookies. Vercel serves this path on the live site. */}
-        <script defer src="/_vercel/insights/script.js" />
+        {/* Vercel Speed Insights: real visitors' page speed, no cookies. Add /_vercel/insights/script.js once Web Analytics is switched on. */}
+        <script defer src="/_vercel/speed-insights/script.js" />
       </body>
     </html>
   );
