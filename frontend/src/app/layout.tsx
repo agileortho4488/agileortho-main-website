@@ -30,6 +30,8 @@ export default function RootLayout({ children }: { children: React.ReactNode }) 
         <Footer />
         {/* Vercel Speed Insights: real visitors' page speed, no cookies. Add /_vercel/insights/script.js once Web Analytics is switched on. */}
         <script defer src="/_vercel/speed-insights/script.js" />
+        {/* Cloudflare Web Analytics (free, no cookies): visitors, pages, referrers. The beacon token is public by design. */}
+        <script defer src="https://static.cloudflareinsights.com/beacon.min.js" data-cf-beacon='{"token": "887f5e2b18d6466f9ee93e753272f1ad"}' />
       </body>
     </html>
   );
