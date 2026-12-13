@@ -261,6 +261,9 @@ const base: Device[] = [
   row('Surgical glove', ['sterile gloves', 'latex gloves'], 'ot-infection-control', 'Theatre wear', 'A surgical glove is a sterile single-use glove worn by the surgical team during an operation.'),
   row('Needle holder', ['needle driver'], 'endo-surgery', 'Surgical instruments', 'A needle holder is a steel instrument with a lock that holds the suture needle while the surgeon stitches.'),
   row('Artery forceps', ['haemostat', 'mosquito forceps'], 'endo-surgery', 'Surgical instruments', 'Artery forceps are steel clamps with a lock that close off a small blood vessel or hold tissue during an operation.'),
+  row('Bone retractor', ['Hohmann retractor', 'bone lever'], 'orthopaedics', 'Orthopaedic instruments', 'A bone retractor is a steel instrument with a narrow tip that hooks around a bone and holds muscle and soft tissue away, so the surgeon can see and reach the bone.'),
+  row('Arthroscopy cannula', ['arthroscopic cannula', 'twist-in cannula'], 'orthopaedics', 'Sports medicine', 'An arthroscopy cannula is a short tube placed through a small cut into a joint, so instruments, sutures and implants can pass in and out during keyhole surgery.'),
+  row('Lab centrifuge', ['laboratory centrifuge', 'blood centrifuge'], 'laboratory-diagnostics', 'Lab equipment', 'A lab centrifuge spins sample tubes at high speed, to separate blood into serum or plasma and cells before testing.'),
 ];
 
 // Full device pages. A device with a page has its FAQ written and checked.

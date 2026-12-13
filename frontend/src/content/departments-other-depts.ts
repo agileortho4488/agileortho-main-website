@@ -138,6 +138,7 @@ export const departmentTextotherDepts: Record<string, DepartmentText> = {
       { name: 'Lab reagents', definition: 'Reagents and test kits used to run tests by hand or on an analyser.' },
       { name: 'Sample collection', definition: 'Blood collection tubes and urine containers that hold samples for testing.' },
       { name: 'Rapid tests', definition: 'Rapid test kits that give a result in minutes on a card or strip.' },
+      { name: 'Lab equipment', definition: 'Bench equipment that prepares samples for testing, such as centrifuges that separate blood.' },
     ],
   },
 };
