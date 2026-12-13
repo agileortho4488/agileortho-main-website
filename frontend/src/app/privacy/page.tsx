@@ -16,10 +16,10 @@ export default function Privacy() {
         eyebrow="Privacy policy"
         title="What we do with the details you give us."
         lead={<>This policy is from {site.legalName}, trading as {site.name}.</>}
-        updated="16 November 2026"
+        updated="13 December 2026"
         sections={[
           { h: 'What we collect', body: <>
-            <p>This website has no forms and no login. It does not set cookies for tracking.</p>
+            <p>This website has no forms and no login. It uses Google Analytics to count visits and see which pages are read. Google Analytics sets cookies in your browser for this. We do not use it to find out who you are. You can block these cookies in your browser settings.</p>
             <p>When you message, call or email us, we keep your name, phone number or email, hospital or lab, and the device you ask for. This is usually the device, the hospital and the case date.</p>
           </> },
           { h: 'Do not send patient details', body: <p>Do not send patient names, patient photos or patient records. We do not need them to supply a device. If you send them by mistake, tell us and we delete them.</p> },

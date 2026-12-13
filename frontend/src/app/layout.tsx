@@ -20,9 +20,16 @@ export const metadata: Metadata = {
 
 export const viewport: Viewport = { themeColor: '#0B0A0A' };
 
+const GA_ID = 'G-2ET2JES71R';
+
 export default function RootLayout({ children }: { children: React.ReactNode }) {
   return (
     <html lang="en-IN" className={`${inter.variable} ${interTight.variable}`}>
+      <head>
+        {/* Google Analytics 4 (founder 13-Dec-2026): visits and sources. Sets cookies; the privacy page says so. */}
+        <script async src={`https://www.googletagmanager.com/gtag/js?id=${GA_ID}`} />
+        <script dangerouslySetInnerHTML={{ __html: `window.dataLayer=window.dataLayer||[];function gtag(){dataLayer.push(arguments);}gtag('js',new Date());gtag('config','${GA_ID}');` }} />
+      </head>
       <body>
         <a className="skip" href="#main">Skip to content</a>
         <Header />
