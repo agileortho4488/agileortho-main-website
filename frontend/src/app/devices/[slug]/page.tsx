@@ -6,7 +6,7 @@ import { existsSync } from 'node:fs';
 import { join } from 'node:path';
 import { site, waLink, og } from '@/content/site';
 import { getDepartment } from '@/content/departments';
-import { devicePages, getDevice, deviceHref, slugify, lowerName, article, type Device, type FaqItem } from '@/content/devices';
+import { devicePages, getDevice, deviceHref, updatedOf, slugify, lowerName, article, type Device, type FaqItem } from '@/content/devices';
 import { breadcrumb, faqPage, graph, medicalDevice, orgRef, url, webPage } from '@/content/schema';
 import JsonLd from '@/components/JsonLd';
 import FaqList from '@/components/FaqList';
@@ -191,6 +191,7 @@ export default async function DevicePage({ params }: Props) {
           webPage(path, `${titleFor(d.name, d.alsoCalled)} | ${site.name}`, 'MedicalWebPage', {
             about: { '@id': `${url(path)}#device` },
             reviewedBy: orgRef,
+            dateModified: updatedOf(d),
             ...(d.checkedOn ? { lastReviewed: d.checkedOn } : {}),
             breadcrumb: { '@id': `${url(path)}#breadcrumb` },
           }),

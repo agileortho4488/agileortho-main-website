@@ -12,6 +12,7 @@ export const departmentTextorthoJointsSpineSports: Record<string, { definition: 
       { name: 'External fixators', definition: 'External fixators hold a broken bone from outside the body. Pins in the bone join to clamps and rods outside the skin.' },
       { name: 'Joint replacement', definition: 'Joint replacement implants take the place of worn or damaged joint surfaces, most often in the knee and hip. They are fixed to bone with bone cement or press-fit without cement.' },
       { name: 'Bone graft substitutes', definition: 'Bone graft substitutes are man-made materials that fill gaps in bone. They come as granules, blocks or putty.' },
+      { name: 'Theatre equipment', definition: 'Theatre equipment for limb operations: tourniquets that keep the field dry and pulse lavage guns that wash bone and wounds.' },
       { name: 'Sports medicine', definition: 'Sports medicine devices repair ligaments, tendons and cartilage, often through a scope (arthroscopy). They include suture anchors, interference screws and arthroscopy shaver blades.' },
     ],
   },

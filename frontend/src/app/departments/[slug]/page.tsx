@@ -2,7 +2,7 @@ import Link from 'next/link';
 import { notFound } from 'next/navigation';
 import type { Metadata } from 'next';
 import { departments, getDepartment } from '@/content/departments';
-import { devices, slugify, lowerName, article, type Device } from '@/content/devices';
+import { devices, updatedOf, slugify, lowerName, article, type Device } from '@/content/devices';
 import { site, waLink, og } from '@/content/site';
 import { familySets, bullets } from '@/content/department-sets';
 import { AskBand } from '@/components/SiteChrome';
@@ -92,7 +92,7 @@ export default async function DepartmentPage({ params }: Props) {
     <>
       <JsonLd
         data={graph(
-          webPage(path, `${d.name} devices in Hyderabad`, 'CollectionPage', { breadcrumb: { '@id': `${url(path)}#breadcrumb` } }),
+          webPage(path, `${d.name} devices in Hyderabad`, 'CollectionPage', { dateModified: list.map(updatedOf).sort().at(-1), breadcrumb: { '@id': `${url(path)}#breadcrumb` } }),
           // The middle crumb is a page fragment, so the structured data names only real pages.
           breadcrumb(path, crumbs.filter(c => !c.path.includes('#'))),
           {

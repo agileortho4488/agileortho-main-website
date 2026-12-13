@@ -25,6 +25,7 @@ export const departmentTextotherDepts: Record<string, DepartmentText> = {
       { name: 'Heart valves', definition: 'Prosthetic heart valves, mechanical or tissue, that take the place of a damaged valve.' },
       { name: 'Sternal closure', definition: 'Sternal wires that close the breastbone at the end of the operation.' },
       { name: 'Coronary bypass surgery', definition: 'Shunts and stabilisers used while the surgeon joins a graft to a heart artery.' },
+      { name: 'Temporary pacing', definition: 'Temporary pacing wires stitched to the heart at the end of the operation, for an outside pacemaker.' },
     ],
   },
   neurosurgery: {
@@ -54,6 +55,7 @@ export const departmentTextotherDepts: Record<string, DepartmentText> = {
       { name: 'Haemostats', definition: 'Absorbable haemostats and bone wax that help stop bleeding during surgery.' },
       { name: 'Energy devices', definition: 'Ultrasonic and laser systems that cut tissue and close vessels.' },
       { name: 'Robotic surgery', definition: 'Robotic systems that move keyhole instruments under the surgeon\'s control.' },
+      { name: 'Surgical instruments', definition: 'Reusable steel instruments for open surgery, such as needle holders and artery forceps.' },
       { name: 'Biliary stents', definition: 'Stents that hold a narrowed bile duct open, so bile can drain.' },
     ],
   },
@@ -67,6 +69,8 @@ export const departmentTextotherDepts: Record<string, DepartmentText> = {
     definition: 'Gynaecology devices are used in operations on the uterus, the ovaries and nearby organs. Many of these operations are done by laparoscopy. A uterine manipulator moves the uterus, so the surgeon can see and work.',
     families: [
       { name: 'Gynaecological laparoscopy', definition: 'Uterine manipulators that move and hold the uterus during keyhole surgery.' },
+      { name: 'Obstetrics', definition: 'Intrauterine tamponade balloons for heavy bleeding after delivery.' },
+      { name: 'Contraception', definition: 'Copper and hormonal intrauterine devices for long-term birth control.' },
     ],
   },
   urology: {
@@ -92,7 +96,7 @@ export const departmentTextotherDepts: Record<string, DepartmentText> = {
     definition: 'Critical care and anaesthesia devices are used in the ICU, the emergency room and the operating theatre. They give access to large veins, keep the airway open for breathing support, and show the blood pressure on the monitor all the time.',
     families: [
       { name: 'Vascular access', definition: 'Central venous catheters and needle-free connectors for drugs and fluids.' },
-      { name: 'Airway management', definition: 'Endotracheal tubes, oropharyngeal airways, masks and suction tubes that keep the airway open and clear.' },
+      { name: 'Airway management', definition: 'Endotracheal tubes, oropharyngeal airways, masks, resuscitation bags and suction tubes that keep the airway open and clear.' },
       { name: 'Pressure monitoring', definition: 'Pressure monitoring lines and transducers that show the blood pressure on the monitor.' },
       { name: 'Breathing circuits', definition: 'Circuits, filters and catheter mounts that carry gases between the patient and the machine.' },
       { name: 'Regional anaesthesia', definition: 'Spinal and epidural needles and catheters for anaesthesia and pain relief.' },
@@ -105,7 +109,7 @@ export const departmentTextotherDepts: Record<string, DepartmentText> = {
     families: [
       { name: 'Drapes and gowns', definition: 'Surgical drapes, incise drapes, procedure drape packs and surgical gowns for the sterile field.' },
       { name: 'Sterilisation packing', definition: 'Wraps that cover instruments during sterilisation and storage, until use.' },
-      { name: 'Theatre wear', definition: 'Caps, masks and helmet systems that the surgical team wears in theatre.' },
+      { name: 'Theatre wear', definition: 'Caps, masks, gloves, shoe covers and helmet systems that the surgical team wears in theatre.' },
       { name: 'Patient preparation', definition: 'Clippers and skin preparation solutions used on the patient before the operation.' },
       { name: 'Hand hygiene', definition: 'Hand rubs and surgical hand scrubs for the hands of staff.' },
       { name: 'Disinfectants', definition: 'Liquids that kill germs on instruments, scopes, surfaces and linen.' },
@@ -123,7 +127,7 @@ export const departmentTextotherDepts: Record<string, DepartmentText> = {
   'sleep-respiratory': {
     definition: 'Sleep and respiratory devices give breathing support and oxygen, in hospital and at home. CPAP and bilevel machines push air through a mask to keep the airway open during sleep. Oxygen concentrators give extra oxygen taken from room air.',
     families: [
-      { name: 'Sleep devices', definition: 'CPAP machines, auto CPAP machines, bilevel machines and masks for sleep apnoea and breathing support.' },
+      { name: 'Sleep devices', definition: 'Sleep test devices, CPAP machines, auto CPAP machines, bilevel machines and masks for sleep apnoea and breathing support.' },
       { name: 'Oxygen therapy', definition: 'Oxygen concentrators and nasal oxygen cannulas that give extra oxygen.' },
     ],
   },

@@ -1,7 +1,7 @@
 // JSON-LD builders. The full Organization goes on Home, About and Contact; other pages reference its @id.
 import { SITE_URL, site } from './site';
 import { departments } from './departments';
-import type { Device } from './devices';
+import { LAUNCHED, type Device } from './devices';
 
 export const ORG_ID = `${SITE_URL}/#org`;
 export const WEBSITE_ID = `${SITE_URL}/#website`;
@@ -65,6 +65,8 @@ export const webPage = (path: string, name: string, type = 'WebPage', extra: Rec
   name,
   isPartOf: { '@id': WEBSITE_ID },
   publisher: orgRef,
+  // A machine-readable content date on every page; a page passes its own when it changes.
+  dateModified: LAUNCHED,
   ...extra,
 });
 

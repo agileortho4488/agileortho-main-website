@@ -7,6 +7,7 @@ import { devicesFull_joints_spine } from './devices-full-joints-spine';
 import { devicesFull_heart_neuro_vascular } from './devices-full-heart-neuro-vascular';
 import { devicesFull_surgery } from './devices-full-surgery';
 import { devicesFull_care_lab } from './devices-full-care-lab';
+import { devicesFull_more } from './devices-full-more';
 
 export type FaqItem = { q: string; a: string };
 export type SetGroup = { title: string; items: string[] };
@@ -33,7 +34,14 @@ export type Device = {
   tellUs?: string;
   /** ISO date of the product team check. Empty until a dated check is done. */
   checkedOn?: string;
+  /** ISO date the page content last changed. Shown to search engines; empty means the 22-Nov-2026 launch. */
+  updatedOn?: string;
 };
+
+/** Launch date of the device library: the content date of every page with no updatedOn. */
+export const LAUNCHED = '2026-11-22';
+/** The date a device page content last changed. */
+export const updatedOf = (d: Device) => d.updatedOn ?? LAUNCHED;
 
 export const slugify = (s: string) => s.toLowerCase().replace(/[^a-z0-9]+/g, '-').replace(/^-|-$/g, '');
 
@@ -243,6 +251,16 @@ const base: Device[] = [
   row('Immunoassay analyser', ['fluorescence immunoassay analyser', 'FIA analyser'], 'laboratory-diagnostics', 'Lab analysers', 'An immunoassay analyser measures hormones, heart markers and other proteins in a sample.'),
   row('Electrolyte analyser', ['ISE analyser', 'sodium potassium analyser'], 'laboratory-diagnostics', 'Lab analysers', 'An electrolyte analyser measures salts such as sodium and potassium in a sample.'),
   row('ELISA reader', ['microplate reader', 'ELISA plate reader'], 'laboratory-diagnostics', 'Lab analysers', 'An ELISA reader reads the colour in each well of an ELISA plate and gives a result for each sample.'),
+  row('Temporary pacing wire', ['epicardial pacing wire', 'temporary pacing electrode'], 'cardiac-surgery', 'Temporary pacing', 'A temporary pacing wire is stitched to the surface of the heart at the end of open-heart surgery, so an outside pacemaker can control the heart rate for a few days.'),
+  row('Pulse lavage system', ['pulse lavage', 'wound irrigation system'], 'orthopaedics', 'Theatre equipment', 'A pulse lavage system is a single-use gun that sprays saline in pulses and sucks it back, to wash bone and wounds during surgery.'),
+  row('Surgical tourniquet', ['pneumatic tourniquet', 'tourniquet cuff'], 'orthopaedics', 'Theatre equipment', 'A surgical tourniquet is an air cuff around the arm or thigh that stops blood flow to the limb, so the surgeon can operate in a dry field.'),
+  row('Intrauterine tamponade balloon', ['PPH balloon', 'uterine balloon'], 'gynaecology', 'Obstetrics', 'An intrauterine tamponade balloon is filled with saline inside the womb after delivery, to help stop heavy bleeding.'),
+  row('Intrauterine contraceptive device', ['IUD', 'IUCD', 'copper T'], 'gynaecology', 'Contraception', 'An intrauterine contraceptive device (IUD) is a small T-shaped device put in the womb to prevent pregnancy for some years.'),
+  row('Resuscitation bag', ['Ambu bag', 'bag valve mask'], 'critical-care', 'Airway management', 'A resuscitation bag is a hand-squeezed bag with a valve and mask, to push air or oxygen into the lungs.'),
+  row('Sleep test device', ['home sleep test device', 'level 3 sleep study device'], 'sleep-respiratory', 'Sleep devices', 'A sleep test device is worn for one night to record breathing, oxygen level and pulse, to check for sleep apnoea.'),
+  row('Surgical glove', ['sterile gloves', 'latex gloves'], 'ot-infection-control', 'Theatre wear', 'A surgical glove is a sterile single-use glove worn by the surgical team during an operation.'),
+  row('Needle holder', ['needle driver'], 'endo-surgery', 'Surgical instruments', 'A needle holder is a steel instrument with a lock that holds the suture needle while the surgeon stitches.'),
+  row('Artery forceps', ['haemostat', 'mosquito forceps'], 'endo-surgery', 'Surgical instruments', 'Artery forceps are steel clamps with a lock that close off a small blood vessel or hold tissue during an operation.'),
 ];
 
 // Full device pages. A device with a page has its FAQ written and checked.
@@ -250,7 +268,7 @@ const base: Device[] = [
 // Device pages written by the content team, merged over the master row by slug.
 const written = [
   ...devicesotherDepts, ...devicesorthoJointsSpineSports, ...devicesorthoTrauma,
-  ...devicesFull_trauma, ...devicesFull_joints_spine, ...devicesFull_heart_neuro_vascular, ...devicesFull_surgery, ...devicesFull_care_lab,
+  ...devicesFull_trauma, ...devicesFull_joints_spine, ...devicesFull_heart_neuro_vascular, ...devicesFull_surgery, ...devicesFull_care_lab, ...devicesFull_more,
 ];
 const pages = new Map<string, Device>(written.map(x => [x.slug, x]));
 // One page per slug: a slug written twice would hide one of the two silently.
