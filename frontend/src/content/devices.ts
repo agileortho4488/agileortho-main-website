@@ -264,6 +264,9 @@ const base: Device[] = [
   row('Bone retractor', ['Hohmann retractor', 'bone lever'], 'orthopaedics', 'Orthopaedic instruments', 'A bone retractor is a steel instrument with a narrow tip that hooks around a bone and holds muscle and soft tissue away, so the surgeon can see and reach the bone.'),
   row('Arthroscopy cannula', ['arthroscopic cannula', 'twist-in cannula'], 'orthopaedics', 'Sports medicine', 'An arthroscopy cannula is a short tube placed through a small cut into a joint, so instruments, sutures and implants can pass in and out during keyhole surgery.'),
   row('Lab centrifuge', ['laboratory centrifuge', 'blood centrifuge'], 'laboratory-diagnostics', 'Lab equipment', 'A lab centrifuge spins sample tubes at high speed, to separate blood into serum or plasma and cells before testing.'),
+  row('Orthopaedic drill bit', ['bone drill bit', 'surgical drill bit'], 'orthopaedics', 'Orthopaedic instruments', 'An orthopaedic drill bit makes a hole in bone for a screw, a pin or a wire.'),
+  row('Bone holding forceps', ['bone clamp', 'reduction forceps'], 'orthopaedics', 'Orthopaedic instruments', 'Bone holding forceps are steel clamps that grip a broken bone and hold the pieces in line while the surgeon fixes them.'),
+  row('Osteotome', ['bone chisel', 'bone gouge'], 'orthopaedics', 'Orthopaedic instruments', 'An osteotome is a steel instrument with a sharp flat blade. The surgeon taps it with a mallet to cut or shape bone.'),
 ];
 
 // Full device pages. A device with a page has its FAQ written and checked.

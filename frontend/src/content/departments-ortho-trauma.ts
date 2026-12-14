@@ -15,7 +15,7 @@ export const departmentTextorthoTrauma: Record<string, { definition: string; fam
       { name: 'Bone graft substitutes', definition: 'A bone graft substitute comes as granules, blocks or putty. It fills a gap in bone, such as after a break or where bone was removed.' },
       { name: 'Sports medicine', definition: 'Sports medicine devices fix tendons, ligaments and ligament grafts to bone, or trim tissue inside a joint during keyhole surgery (arthroscopy). This group also includes the scope and the theatre equipment for arthroscopy.' },
       { name: 'Instrument sets', definition: 'An instrument set holds the reusable instruments to place one group of implants, such as nails, plates, or a knee or hip. Your CSSD sterilises the set before the case. Our rider collects it after the case.' },
-      { name: 'Orthopaedic instruments', definition: 'Reusable steel instruments used in bone surgery, such as bone retractors that hold soft tissue away from the bone.' },
+      { name: 'Orthopaedic instruments', definition: 'Reusable steel instruments used in bone surgery, such as bone retractors, bone holding forceps, osteotomes and drill bits.' },
       { name: 'Theatre equipment', definition: 'Equipment used in the operating theatre during a joint replacement, such as a leg positioner or a robotic system. It is not an implant.' },
     ],
   },

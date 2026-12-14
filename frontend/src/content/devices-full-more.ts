@@ -4,6 +4,7 @@
 import type { Device } from './devices';
 
 const ADDED = '2026-12-13';
+const ADDED_14 = '2026-12-14';
 const NOTE = 'Delivery note';
 const LOT_PACK = 'Lot number and expiry date printed on each pack';
 const PACKS = 'Each pack is sealed, dry and in date.';
@@ -609,5 +610,150 @@ export const devicesFull_more: Device[] = [
     related: ['blood-collection-tube', 'blood-test-analyser', 'lab-reagents', 'urine-container'],
     tellUs: 'Tell us: tube size, tubes per run, daily sample count, and where it goes.',
     updatedOn: ADDED,
+  },
+  // ---------------- Orthopaedic instruments (added 14-Dec-2026) ----------------
+  {
+    slug: 'orthopaedic-drill-bit',
+    name: 'Orthopaedic drill bit',
+    alsoCalled: ['bone drill bit', 'surgical drill bit', 'cannulated drill bit', 'quick coupling drill bit'],
+    department: 'orthopaedics',
+    family: 'Orthopaedic instruments',
+    short: 'An orthopaedic drill bit makes a hole in bone for a screw, a pin or a wire.',
+    whyUsed: [
+      'The surgeon drills a pilot hole before a bone screw goes in. The drill bit diameter matches the screw system.',
+      'A cannulated (hollow) drill bit goes over a guide wire, for cannulated screws and nails.',
+      'Drill bits also open the bone for locking screws in a nail or a plate.',
+    ],
+    howUsed: [
+      'The drill bit fits into a power drill or a hand drill. The end of the bit (the coupling) must match the drill chuck.',
+      'The surgeon drills through a drill guide or sleeve, which protects the soft tissue and sets the direction.',
+      'The surgeon measures the hole with a depth gauge and then puts the screw in.',
+      'Reusable drill bits go to the CSSD after the case. Blunt or bent bits are replaced.',
+    ],
+    sizes: [
+      { label: 'Diameter', value: 'In mm, for example 1.5 mm to 6 mm; matches the screw system' },
+      { label: 'Length', value: 'In mm or inches, for example 100 mm to 250 mm' },
+      { label: 'Coupling', value: 'Quick coupling, other snap-in coupling, or round shank for a key chuck' },
+      { label: 'Type', value: 'Solid or cannulated; plain or calibrated (with length marks)' },
+      { label: 'Quantity', value: 'How many of each size' },
+    ],
+    inSet: [
+      { title: 'Instruments', items: ['Drill bits in the planned diameters, lengths and coupling, alone or as part of a plating or nailing set'] },
+      { title: 'Paperwork', items: [NOTE] },
+    ],
+    checks: [
+      'The diameter, length and coupling match the request and the drill in your theatre.',
+      'The tip is sharp and the bit is straight, with no bend or chip.',
+      'Cannulated bits are open along the full length; a guide wire passes through freely.',
+      CSSD,
+    ],
+    faq: [
+      { q: 'What is an orthopaedic drill bit?',
+        a: 'An orthopaedic drill bit is a steel bit that makes a hole in bone. The hole lets a bone screw, a pin or a wire go in straight and hold well.' },
+      { q: 'When is an orthopaedic drill bit used?',
+        a: 'In most bone fixation operations: plating, nailing, screw fixation and some joint replacement steps. The surgeon chooses the drill bit to match the screw system.' },
+      { q: 'How do I choose the drill bit size?',
+        a: 'The drill bit diameter comes from the screw system. Each screw size has its own drill bit. Tell us the screw system and screw sizes, and the drill coupling in your theatre.' },
+      { q: 'Do you supply orthopaedic drill bits to hospitals in Telangana?',
+        a: 'Yes. We supply drill bits, alone or with plating and nailing sets, to hospitals in Telangana. Send the diameters, lengths, coupling and how many on WhatsApp.' },
+    ],
+    related: ['plating-instrument-set', 'nailing-instrument-set', 'locking-screw', 'cannulated-screw'],
+    tellUs: 'Tell us: the diameters, lengths, coupling type, solid or cannulated, and how many.',
+    updatedOn: ADDED_14,
+  },
+  {
+    slug: 'bone-holding-forceps',
+    name: 'Bone holding forceps',
+    alsoCalled: ['bone clamp', 'reduction forceps', 'pointed reduction forceps', 'bone reduction clamp', 'self-centring bone holding forceps'],
+    department: 'orthopaedics',
+    family: 'Orthopaedic instruments',
+    short: 'Bone holding forceps are steel clamps that grip a broken bone and hold the pieces in line while the surgeon fixes them.',
+    whyUsed: [
+      'Bone holding forceps grip the bone pieces and hold the break in line (reduction).',
+      'The surgeon can then put in a plate, screws or wires while the forceps hold.',
+      'Some forceps also hold a plate against the bone.',
+      'Many types are made: pointed tips for small pieces, serrated jaws for long bones, and self-centring clamps for plates.',
+    ],
+    howUsed: [
+      'The surgeon puts the jaws around the bone pieces and closes the forceps.',
+      'The lock (a ratchet or a speed nut) keeps the grip while the surgeon works.',
+      'The surgeon opens the forceps and takes them off after the fixation holds.',
+      'After the case the forceps go to the CSSD for cleaning and sterilising.',
+    ],
+    sizes: [
+      { label: 'Tip', value: 'Pointed, serrated, toothed or self-centring' },
+      { label: 'Length', value: 'In cm, for example 13 cm for small bones to 28 cm for long bones' },
+      { label: 'Lock', value: 'Ratchet, speed nut or no lock' },
+      { label: 'Quantity', value: 'How many of each type' },
+    ],
+    inSet: [
+      { title: 'Instruments', items: ['Bone holding and reduction forceps in the planned types and lengths, alone or in a plating set'] },
+      { title: 'Paperwork', items: [NOTE] },
+    ],
+    checks: [
+      'The type, tip and length match the request.',
+      'The jaws meet evenly. The lock holds and opens smoothly.',
+      'No cracks, bends or loose joints.',
+      CSSD,
+    ],
+    faq: [
+      { q: 'What are bone holding forceps?',
+        a: 'Bone holding forceps are reusable steel clamps with strong jaws. They grip the bone pieces of a break and hold them in line while the surgeon fixes them.' },
+      { q: 'When are bone holding forceps used?',
+        a: 'In open fracture surgery, such as plating a broken forearm, leg or thigh bone. The treating surgeon chooses the type and size.' },
+      { q: 'What is the difference between bone holding forceps and reduction forceps?',
+        a: 'Both grip bone. Reduction forceps often have pointed tips, to pull small pieces into line. Bone holding forceps often have wider serrated jaws, to hold a long bone or a plate on the bone.' },
+      { q: 'Do you supply bone holding forceps to hospitals in Telangana?',
+        a: 'Yes. We supply bone holding and reduction forceps to hospitals in Telangana, alone or as part of an instrument set. Send the types, lengths and how many on WhatsApp.' },
+    ],
+    related: ['bone-retractor', 'plating-instrument-set', 'combination-hole-locking-plate', 'k-wire'],
+    tellUs: 'Tell us: the types (pointed, serrated, self-centring), lengths, lock type, and how many.',
+    updatedOn: ADDED_14,
+  },
+  {
+    slug: 'osteotome',
+    name: 'Osteotome',
+    alsoCalled: ['bone chisel', 'bone gouge', 'orthopaedic chisel', 'osteotomy chisel', 'fine osteotome'],
+    department: 'orthopaedics',
+    family: 'Orthopaedic instruments',
+    short: 'An osteotome is a steel instrument with a sharp flat blade. The surgeon taps it with a mallet to cut or shape bone.',
+    whyUsed: [
+      'An osteotome cuts bone in a controlled way, for example to correct a bent bone or to remove a bone spur.',
+      'A chisel has a blade bevelled on one side. An osteotome is often bevelled on both sides. A gouge has a curved, scoop-shaped blade.',
+      'Gouges also take bone graft or clear bone from a cavity.',
+    ],
+    howUsed: [
+      'The surgeon puts the blade on the bone at the planned line.',
+      'The surgeon taps the handle with a mallet, in small steps, to cut through the bone.',
+      'After the case the instrument goes to the CSSD for cleaning, sterilising and a check of the edge.',
+    ],
+    sizes: [
+      { label: 'Blade width', value: 'In mm, for example fine 2 mm to wide 25 mm' },
+      { label: 'Blade', value: 'Straight or curved; flat (osteotome, chisel) or scoop-shaped (gouge)' },
+      { label: 'Handle', value: 'All-steel or with a handle; length in cm' },
+      { label: 'Quantity', value: 'How many of each width' },
+    ],
+    inSet: [
+      { title: 'Instruments', items: ['Osteotomes, chisels or gouges in the planned widths, alone or in an instrument set', 'Mallet, if asked for'] },
+      { title: 'Paperwork', items: [NOTE] },
+    ],
+    checks: [
+      'The type, blade width and length match the request.',
+      'The edge is sharp, with no chips or bends. The handle is firm.',
+      CSSD,
+    ],
+    faq: [
+      { q: 'What is an osteotome?',
+        a: 'An osteotome is a reusable steel instrument with a sharp, flat blade. The surgeon taps it with a mallet to cut or shape bone.' },
+      { q: 'When is an osteotome used?',
+        a: 'In bone cutting operations (osteotomy), joint replacement, spine surgery and the removal of bone spurs. The treating surgeon chooses the type and width.' },
+      { q: 'What is the difference between an osteotome, a chisel and a gouge?',
+        a: 'An osteotome usually has a blade bevelled on both sides, so it cuts straight into bone. A chisel is bevelled on one side, to shave bone. A gouge has a curved, scoop-shaped blade, to take out bone or graft.' },
+      { q: 'Do you supply osteotomes to hospitals in Telangana?',
+        a: 'Yes. We supply osteotomes, chisels and gouges to hospitals in Telangana, alone or as part of an instrument set. Send the types, widths and how many on WhatsApp.' },
+    ],
+    related: ['bone-retractor', 'bone-holding-forceps', 'hip-replacement-instrument-set', 'bone-graft-substitute'],
+    tellUs: 'Tell us: osteotome, chisel or gouge, the blade widths, straight or curved, and how many.',
+    updatedOn: ADDED_14,
   },
 ];
