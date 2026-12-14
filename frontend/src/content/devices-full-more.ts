@@ -713,7 +713,7 @@ export const devicesFull_more: Device[] = [
   {
     slug: 'osteotome',
     name: 'Osteotome',
-    alsoCalled: ['bone chisel', 'bone gouge', 'orthopaedic chisel', 'osteotomy chisel', 'fine osteotome'],
+    alsoCalled: ['bone gouge', 'orthopaedic chisel', 'osteotomy chisel', 'fine osteotome', 'bone chisel'],
     department: 'orthopaedics',
     family: 'Orthopaedic instruments',
     short: 'An osteotome is a steel instrument with a sharp flat blade. The surgeon taps it with a mallet to cut or shape bone.',
