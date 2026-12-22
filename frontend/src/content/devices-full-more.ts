@@ -5,6 +5,7 @@ import type { Device } from './devices';
 
 const ADDED = '2026-12-13';
 const ADDED_14 = '2026-12-14';
+const ADDED_22 = '2026-12-22';
 const NOTE = 'Delivery note';
 const LOT_PACK = 'Lot number and expiry date printed on each pack';
 const PACKS = 'Each pack is sealed, dry and in date.';
@@ -755,5 +756,147 @@ export const devicesFull_more: Device[] = [
     related: ['bone-retractor', 'bone-holding-forceps', 'hip-replacement-instrument-set', 'bone-graft-substitute'],
     tellUs: 'Tell us: osteotome, chisel or gouge, the blade widths, straight or curved, and how many.',
     updatedOn: ADDED_14,
+  },
+  // ---------------- Orthopaedic instruments (added 22-Dec-2026) ----------------
+  {
+    slug: 'periosteal-elevator',
+    name: 'Periosteal elevator',
+    alsoCalled: ['bone elevator', 'raspatory', 'periosteum elevator', 'orthopaedic elevator', 'spinal elevator'],
+    department: 'orthopaedics',
+    family: 'Orthopaedic instruments',
+    short: 'A periosteal elevator is a steel instrument with a flat blunt blade. The surgeon uses it to lift the thin skin of the bone (periosteum) and muscle off the bone.',
+    whyUsed: [
+      'The periosteum is the thin, tough layer that covers bone. The surgeon lifts it off to see and reach the bone.',
+      'The elevator also lifts muscle off bone, for example along the spine before spine fixation.',
+      'It can lever a bone piece gently into line, or clear soft tissue from a fracture.',
+    ],
+    howUsed: [
+      'The surgeon puts the blade edge under the periosteum and pushes it along the bone.',
+      'The blade stays against the bone, so the soft tissue comes up in one layer.',
+      'After the case the elevator goes to the CSSD for cleaning, sterilising and a check of the edge.',
+    ],
+    sizes: [
+      { label: 'Blade width', value: 'In mm, for example 3 mm to 25 mm' },
+      { label: 'Blade', value: 'Straight or curved; round, square or pointed edge' },
+      { label: 'Length', value: 'In cm, for example 18 cm to 30 cm' },
+      { label: 'Quantity', value: 'How many of each width' },
+    ],
+    inSet: [
+      { title: 'Instruments', items: ['Periosteal elevators in the planned widths and lengths, alone or as part of an instrument set'] },
+      { title: 'Paperwork', items: [NOTE] },
+    ],
+    checks: [
+      'The blade width, shape and length match the request.',
+      'The edge is smooth and even, with no chips or bends. The handle is firm.',
+      CSSD,
+    ],
+    faq: [
+      { q: 'What is a periosteal elevator?',
+        a: 'A periosteal elevator is a reusable steel instrument with a flat, blunt blade. The surgeon uses it to lift the periosteum and muscle off the bone.' },
+      { q: 'When is a periosteal elevator used?',
+        a: 'In most open bone operations: fracture plating, spine surgery, joint replacement and bone graft harvest. The treating surgeon chooses the width and shape.' },
+      { q: 'What sizes do periosteal elevators come in?',
+        a: 'The blade width is usually from about 3 mm (fine) to about 25 mm (wide). Blades are straight or curved, with a round or square edge. Tell us the widths and lengths you need.' },
+      { q: 'Do you supply periosteal elevators to hospitals in Telangana?',
+        a: 'Yes. We supply periosteal elevators to hospitals in Telangana, alone or as part of an instrument set. Send the widths, blade shape and how many on WhatsApp.' },
+    ],
+    related: ['bone-retractor', 'osteotome', 'bone-holding-forceps', 'plating-instrument-set'],
+    tellUs: 'Tell us: the blade widths, straight or curved, edge shape, lengths, and how many.',
+    updatedOn: ADDED_22,
+  },
+  {
+    slug: 'bone-rongeur',
+    name: 'Bone rongeur',
+    alsoCalled: ['bone nibbler', 'rongeur forceps', 'bone nibbling forceps', 'double action rongeur', 'laminectomy rongeur'],
+    department: 'orthopaedics',
+    family: 'Orthopaedic instruments',
+    short: 'A bone rongeur is a strong steel forceps with cup-shaped jaws. The surgeon uses it to bite off and remove small pieces of bone.',
+    whyUsed: [
+      'A rongeur removes small pieces of bone, one bite at a time.',
+      'The surgeon uses it to trim sharp bone edges, shape bone ends and clear bone from a joint or the spine.',
+      'A double action rongeur has an extra joint, so the hand needs less force for the same bite.',
+      'A laminectomy rongeur (punch) has a thin footplate. It bites thin bone over the spinal cord or nerves.',
+    ],
+    howUsed: [
+      'The surgeon puts the open jaws on the edge of the bone and squeezes the handles.',
+      'The jaws close and bite off a small piece of bone. The surgeon cleans the jaws and repeats.',
+      'After the case the rongeur goes to the CSSD for cleaning, sterilising and a check of the jaws.',
+    ],
+    sizes: [
+      { label: 'Jaw', value: 'Width of the bite in mm, for example 2 mm to 8 mm; straight, curved or angled' },
+      { label: 'Action', value: 'Single action or double action' },
+      { label: 'Length', value: 'In cm, for example 15 cm to 25 cm' },
+      { label: 'Type', value: 'Bone rongeur (cup jaws) or laminectomy rongeur (punch, with footplate angle)' },
+      { label: 'Quantity', value: 'How many of each type' },
+    ],
+    inSet: [
+      { title: 'Instruments', items: ['Bone rongeurs in the planned types, jaw sizes and lengths, alone or as part of an instrument set'] },
+      { title: 'Paperwork', items: [NOTE] },
+    ],
+    checks: [
+      'The type, jaw size, angle and length match the request.',
+      'The jaws meet evenly and cut cleanly. The joints move smoothly and the spring works.',
+      'No cracks, bends or loose screws.',
+      CSSD,
+    ],
+    faq: [
+      { q: 'What is a bone rongeur?',
+        a: 'A bone rongeur is a reusable steel forceps with sharp, cup-shaped jaws. The surgeon uses it to bite off and remove small pieces of bone.' },
+      { q: 'When is a bone rongeur used?',
+        a: 'In fracture surgery, joint replacement, amputation and spine surgery, to trim and shape bone. The treating surgeon chooses the type and size.' },
+      { q: 'What is the difference between a bone rongeur and a laminectomy rongeur?',
+        a: 'A bone rongeur has two cup-shaped jaws that bite from both sides. A laminectomy rongeur (punch) has a thin footplate that slides under thin bone and a cutter that punches down. It is used over the spinal cord and nerves.' },
+      { q: 'Do you supply bone rongeurs to hospitals in Telangana?',
+        a: 'Yes. We supply bone rongeurs and laminectomy rongeurs to hospitals in Telangana, alone or as part of an instrument set. Send the types, jaw sizes, lengths and how many on WhatsApp.' },
+    ],
+    related: ['osteotome', 'bone-retractor', 'bone-holding-forceps', 'hip-replacement-instrument-set'],
+    tellUs: 'Tell us: bone or laminectomy rongeur, single or double action, jaw size and angle, length, and how many.',
+    updatedOn: ADDED_22,
+  },
+  {
+    slug: 'bone-impactor',
+    name: 'Bone impactor',
+    alsoCalled: ['graft impactor', 'bone punch', 'bone graft impactor', 'bone tamper', 'orthopaedic impactor'],
+    department: 'orthopaedics',
+    family: 'Orthopaedic instruments',
+    short: 'A bone impactor is a steel rod with a flat or shaped tip. The surgeon taps it with a mallet to push bone graft, bone pieces or an implant firmly into place.',
+    whyUsed: [
+      'An impactor packs bone graft or bone graft substitute firmly into a gap in the bone.',
+      'It pushes a pressed-in bone piece back up to the joint level, for example in a broken shin bone top.',
+      'Shaped impactors seat an implant part, for example a joint replacement part, fully onto the bone.',
+    ],
+    howUsed: [
+      'The surgeon puts the tip on the graft, the bone piece or the implant.',
+      'The surgeon taps the end of the impactor with a mallet, in small steps, until the part is in place.',
+      'After the case the impactor goes to the CSSD for cleaning and sterilising.',
+    ],
+    sizes: [
+      { label: 'Tip', value: 'Flat, round, square or shaped to an implant; diameter or width in mm, for example 4 mm to 20 mm' },
+      { label: 'Shaft', value: 'Straight or angled' },
+      { label: 'Length', value: 'In cm, for example 15 cm to 30 cm' },
+      { label: 'Quantity', value: 'How many of each tip size' },
+    ],
+    inSet: [
+      { title: 'Instruments', items: ['Bone impactors in the planned tip shapes and sizes, alone or as part of an instrument set', 'Mallet, if asked for'] },
+      { title: 'Paperwork', items: [NOTE] },
+    ],
+    checks: [
+      'The tip shape, size and length match the request.',
+      'The tip and the strike end are smooth, with no cracks or burrs. The shaft is straight.',
+      CSSD,
+    ],
+    faq: [
+      { q: 'What is a bone impactor?',
+        a: 'A bone impactor is a reusable steel rod with a flat or shaped tip. The surgeon taps it with a mallet to push bone graft, bone pieces or an implant firmly into place.' },
+      { q: 'When is a bone impactor used?',
+        a: 'In fracture surgery to lift pressed-in joint bone, in bone grafting to pack graft, and in joint replacement to seat implant parts. The treating surgeon chooses the type and size.' },
+      { q: 'What is the difference between a bone impactor and an osteotome?',
+        a: 'Both are tapped with a mallet. An osteotome has a sharp blade and cuts bone. An impactor has a blunt tip and pushes graft, bone or an implant into place without cutting.' },
+      { q: 'Do you supply bone impactors to hospitals in Telangana?',
+        a: 'Yes. We supply bone and graft impactors to hospitals in Telangana, alone or as part of an instrument set. Send the tip shapes, sizes and how many on WhatsApp.' },
+    ],
+    related: ['bone-graft-substitute', 'osteotome', 'knee-replacement-instrument-set', 'hip-replacement-instrument-set'],
+    tellUs: 'Tell us: the tip shapes and sizes, straight or angled, lengths, and how many.',
+    updatedOn: ADDED_22,
   },
 ];

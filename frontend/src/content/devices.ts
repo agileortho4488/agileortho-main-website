@@ -267,6 +267,9 @@ const base: Device[] = [
   row('Orthopaedic drill bit', ['bone drill bit', 'surgical drill bit'], 'orthopaedics', 'Orthopaedic instruments', 'An orthopaedic drill bit makes a hole in bone for a screw, a pin or a wire.'),
   row('Bone holding forceps', ['bone clamp', 'reduction forceps'], 'orthopaedics', 'Orthopaedic instruments', 'Bone holding forceps are steel clamps that grip a broken bone and hold the pieces in line while the surgeon fixes them.'),
   row('Osteotome', ['bone chisel', 'bone gouge'], 'orthopaedics', 'Orthopaedic instruments', 'An osteotome is a steel instrument with a sharp flat blade. The surgeon taps it with a mallet to cut or shape bone.'),
+  row('Periosteal elevator', ['bone elevator', 'raspatory'], 'orthopaedics', 'Orthopaedic instruments', 'A periosteal elevator is a steel instrument with a flat blunt blade. The surgeon uses it to lift the thin skin of the bone (periosteum) and muscle off the bone.'),
+  row('Bone rongeur', ['bone nibbler', 'rongeur forceps'], 'orthopaedics', 'Orthopaedic instruments', 'A bone rongeur is a strong steel forceps with cup-shaped jaws. The surgeon uses it to bite off and remove small pieces of bone.'),
+  row('Bone impactor', ['graft impactor', 'bone punch'], 'orthopaedics', 'Orthopaedic instruments', 'A bone impactor is a steel rod with a flat or shaped tip. The surgeon taps it with a mallet to push bone graft, bone pieces or an implant firmly into place.'),
 ];
 
 // Full device pages. A device with a page has its FAQ written and checked.
