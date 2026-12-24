@@ -21,14 +21,22 @@ export const metadata: Metadata = {
 export const viewport: Viewport = { themeColor: '#0B0A0A' };
 
 const GA_ID = 'G-2ET2JES71R';
+/**
+ * Google's script loads after the page has (or on the first tap), so it does not slow the page down. Calls made before that wait in dataLayer.
+ * Every tap on a WhatsApp or phone link sends whatsapp_tap or call_tap; Analytics adds the page address by itself.
+ */
+const GA = `window.dataLayer=window.dataLayer||[];function gtag(){dataLayer.push(arguments);}gtag('js',new Date());gtag('config','${GA_ID}');
+(function(){var on=0;function load(){if(on)return;on=1;var s=document.createElement('script');s.async=true;s.src='https://www.googletagmanager.com/gtag/js?id=${GA_ID}';document.head.appendChild(s);}
+addEventListener('load',function(){window.requestIdleCallback?requestIdleCallback(load,{timeout:3000}):setTimeout(load,1500);});
+document.addEventListener('click',function(e){var a=e.target&&e.target.closest&&e.target.closest('a[href]');if(!a)return;var h=a.getAttribute('href');
+var n=h.indexOf('https://wa.me/')===0?'whatsapp_tap':h.indexOf('tel:')===0?'call_tap':'';if(!n)return;gtag('event',n);load();},true);})();`;
 
 export default function RootLayout({ children }: { children: React.ReactNode }) {
   return (
     <html lang="en-IN" className={`${inter.variable} ${interTight.variable}`}>
       <head>
-        {/* Google Analytics 4 (founder 13-Dec-2026): visits and sources. Sets cookies; the privacy page says so. */}
-        <script async src={`https://www.googletagmanager.com/gtag/js?id=${GA_ID}`} />
-        <script dangerouslySetInnerHTML={{ __html: `window.dataLayer=window.dataLayer||[];function gtag(){dataLayer.push(arguments);}gtag('js',new Date());gtag('config','${GA_ID}');` }} />
+        {/* Google Analytics 4 (founder 13-Dec-2026): visits, sources, WhatsApp and call taps. Sets cookies; the privacy page says so. */}
+        <script dangerouslySetInnerHTML={{ __html: GA }} />
       </head>
       <body>
         <a className="skip" href="#main">Skip to content</a>

@@ -4,7 +4,7 @@ import { site, waLink } from '@/content/site';
 import { departments } from '@/content/departments';
 import NavLinks from './NavLinks';
 
-const LOGO = '/brand/agile_healthcare_logo_horizontal_white.png';
+const LOGO = '/brand/logo-white.webp';
 
 export function Header() {
   return (

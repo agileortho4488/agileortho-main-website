@@ -22,6 +22,9 @@ export default function Opening({ slides }: { slides: Slide[] }) {
   const [hidden, setHidden] = useState(false);
   // The first photo fades in once it has loaded (2.5 s fallback); the timer waits for it.
   const [entered, setEntered] = useState(false);
+  // Slides fetched so far: the first one, then always one ahead of the slide on show.
+  const [loaded, setLoaded] = useState(1);
+  useEffect(() => { if (entered) setLoaded(x => Math.max(x, Math.min(n, i + 2))); }, [entered, i, n]);
   const userChose = useRef(false);
   const left = useRef(D);
   const start = useRef(0);
@@ -37,11 +40,10 @@ export default function Opening({ slides }: { slides: Slide[] }) {
     mq.addEventListener('change', onMq);
     document.addEventListener('visibilitychange', onVis);
     onVis();
-    // The first picture loads first; the other slides wait until it has, so they do not compete for the phone's bandwidth.
+    // The first picture loads first; the others follow one at a time, so they do not compete for the phone's bandwidth.
     const pre: HTMLImageElement[] = [];
-    const rest = () => slides.slice(1).forEach(sl => { const im = new Image(); im.src = sl.img; pre.push(im); });
     let done = false;
-    const ready = () => { if (done) return; done = true; setEntered(true); rest(); };
+    const ready = () => { if (done) return; done = true; setEntered(true); };
     if (slides[0]) { const im = new Image(); im.onload = ready; im.onerror = ready; im.src = slides[0].img; pre.push(im); }
     const rt = setTimeout(ready, 2500);
     return () => { clearTimeout(rt); pre.forEach(im => { im.onload = null; im.onerror = null; }); mq.removeEventListener('change', onMq); document.removeEventListener('visibilitychange', onVis); };
@@ -121,7 +123,7 @@ export default function Opening({ slides }: { slides: Slide[] }) {
               aria-hidden={k !== i} aria-label={`${k + 1} of ${n}: ${sl.name}`}>
               <div className={s.dev}>
                 <div className={`${s.art} ${sl.kind === 'photo' ? s.photo : `${s.cut} ${sl.kind === 'cut' ? '' : s[sl.kind]}`}`}
-                  role="img" aria-label={sl.alt} style={k === 0 || entered ? { backgroundImage: `url('${sl.img}')` } : undefined} />
+                  role="img" aria-label={sl.alt} style={k < loaded ? { backgroundImage: `url('${sl.img}')` } : undefined} />
               </div>
             </div>
           ))}

@@ -35,10 +35,11 @@ const where = (slug: string) => {
   return d.department === 'orthopaedics' ? `${dep}: ${d.family.charAt(0).toLowerCase()}${d.family.slice(1)}` : dep;
 };
 
+// home-*.webp: lighter copies of the shared photos, sized for this page (phones load them on mobile data).
 const OPENING: [slug: string, img: string, alt: string, kind: Slide['kind']][] = [
-  ['total-knee-implant', '/images/total-knee-implant.png', 'Femoral component of a total knee implant', 'knee'],
-  ['hernia-mesh', '/images/hernia-mesh-dark.jpg', 'Hernia mesh (surgical mesh), lit on a black background', 'photo'],
-  ['coronary-stent', '/images/coronary-stent.webp', 'Two coronary stents', 'cut'],
+  ['total-knee-implant', '/images/home-knee.webp', 'Femoral component of a total knee implant', 'knee'],
+  ['hernia-mesh', '/images/home-hernia-mesh.webp', 'Hernia mesh (surgical mesh), lit on a black background', 'photo'],
+  ['coronary-stent', '/images/home-coronary-stent.webp', 'Two coronary stents', 'cut'],
   ['proximal-femoral-nail', '/images/proximal-femoral-nail.webp', 'Proximal femoral nail with two neck screws and a distal locking screw', 'tall'],
 ];
 const slides: Slide[] = OPENING.map(([slug, img, alt, kind]) => {
@@ -51,22 +52,22 @@ const scene = (img: string, alt: string, pos = '50% 50%'): DepPhoto =>
   ({ img, alt, style: { backgroundColor: '#161211', backgroundSize: 'cover', backgroundPosition: pos } });
 // Every department panel has a picture; none falls back to the orthopaedic plate.
 const photos: Record<string, DepPhoto> = {
-  orthopaedics: { img: '/images/distal-radius-locking-plate.png', alt: 'Distal radius locking plate',
+  orthopaedics: { img: '/images/home-radius-plate.webp', alt: 'Distal radius locking plate',
     under: tile, style: { backgroundColor: '#161211', backgroundSize: '92% auto, 100% 100%', filter: 'saturate(.12) brightness(1.08) contrast(1.06)' } },
   spine: scene('/images/orthopaedic-instrument-trays.jpg', 'Instrument trays of a surgical set'),
-  cardiology: { img: '/images/coronary-stent.webp', alt: 'Two coronary stents',
+  cardiology: { img: '/images/home-coronary-stent.webp', alt: 'Two coronary stents',
     style: { backgroundColor: '#EAE7E2', backgroundSize: 'auto 82%' } },
   'cardiac-surgery': scene('/images/coronary-stents-light.jpg', 'Two coronary stents, close up'),
-  neurosurgery: scene('/images/instrument-tray-blue-drape.jpg', 'Surgical instruments on a sterile blue drape'),
-  vascular: { img: '/images/coronary-stent.webp', alt: 'Two stents', style: { backgroundColor: '#161211', backgroundSize: 'auto 82%' } },
+  neurosurgery: scene('/images/home-instrument-tray.webp', 'Surgical instruments on a sterile blue drape'),
+  vascular: { img: '/images/home-coronary-stent.webp', alt: 'Two stents', style: { backgroundColor: '#161211', backgroundSize: 'auto 82%' } },
   'endo-surgery': scene('/images/trocar-set.jpg', 'Trocars for keyhole surgery'),
-  'plastic-surgery': scene('/images/suture-needle-holder.jpg', 'A suture held in a needle holder'),
+  'plastic-surgery': scene('/images/home-suture.webp', 'A suture held in a needle holder'),
   gynaecology: scene('/images/ligating-clip-cartridges.jpg', 'Ligating clip cartridges'),
-  urology: scene('/images/instrument-tray-blue-drape.jpg', 'Surgical instruments on a sterile blue drape', '25% 50%'),
+  urology: scene('/images/home-instrument-tray.webp', 'Surgical instruments on a sterile blue drape', '25% 50%'),
   ent: scene('/images/orthopaedic-instrument-trays.jpg', 'Instrument trays of a surgical set', '75% 50%'),
   'critical-care': scene('/images/operating-theatre.jpg', 'An operating theatre', '50% 40%'),
-  'ot-infection-control': scene('/images/instrument-tray-blue-drape.jpg', 'Surgical instruments on a sterile blue drape', '75% 50%'),
-  'wound-care': scene('/images/hernia-mesh-dark.jpg', 'Surgical mesh lit on a black background'),
+  'ot-infection-control': scene('/images/home-instrument-tray.webp', 'Surgical instruments on a sterile blue drape', '75% 50%'),
+  'wound-care': scene('/images/home-hernia-mesh.webp', 'Surgical mesh lit on a black background'),
   'sleep-respiratory': scene('/images/stethoscope.jpg', 'A stethoscope'),
   'laboratory-diagnostics': scene('/images/lab-centrifuge-tubes.jpg', 'Centrifuge and blood collection tubes', '100% 50%'),
 };
@@ -75,9 +76,9 @@ const photos: Record<string, DepPhoto> = {
 // Light photos multiply into the tile, so a white backdrop disappears.
 // cover: a photo cropped to fill the tile (the device is small in the frame); the cut-outs fit a box with 8% air.
 const POPULAR: [slug: string, img: string, w: number, h: number, cover: boolean, style?: React.CSSProperties][] = [
-  ['suture-with-needle', '/images/suture-needle-holder.jpg', 867, 707, false, { mixBlendMode: 'multiply', filter: 'saturate(.4) contrast(1.05)', scale: '1.1' }],
+  ['suture-with-needle', '/images/home-suture.webp', 867, 707, false, { mixBlendMode: 'multiply', filter: 'saturate(.4) contrast(1.05)', scale: '1.1' }],
   ['hernia-mesh', '/images/hernia-mesh-light.jpg', 673, 357, false, { mixBlendMode: 'multiply', filter: 'grayscale(1) contrast(1.1)', scale: '.8' }],
-  ['coronary-stent', '/images/coronary-stent.webp', 1177, 1717, false, { rotate: '-28deg', mixBlendMode: 'multiply' }],
+  ['coronary-stent', '/images/home-coronary-stent.webp', 1177, 1717, false, { rotate: '-28deg', mixBlendMode: 'multiply' }],
   ['proximal-femoral-nail', '/images/proximal-femoral-nail.webp', 784, 3179, false, { transform: 'rotate(-38deg) scale(1.5)', filter: 'saturate(.35) contrast(1.1)', mixBlendMode: 'multiply' }],
 ];
 /** First sentence of the master line, without "A <name> is": "A small mesh tube that ...". */
@@ -157,8 +158,8 @@ export default function Home() {
                 <Link className={`${s.btnW} ${s.lt}`} href="/how-we-deliver">See how we deliver <span aria-hidden="true">&rarr;</span></Link>
               </div>
               <figure className={s.delFig}>
-                <img src="/images/instrument-tray-blue-drape.jpg" alt="Surgical instruments laid out on a sterile blue drape (stock photo)"
-                  width={1600} height={1067} loading="eager" decoding="async" />
+                <img src="/images/home-instrument-tray.webp" alt="Surgical instruments laid out on a sterile blue drape (stock photo)"
+                  width={1600} height={1067} loading="lazy" decoding="async" />
               </figure>
             </div>
             {/* One licence line closes the band; GSTIN, CIN and the other papers are on About and in the footer. */}
