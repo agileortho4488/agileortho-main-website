@@ -19,6 +19,8 @@ export type Device = {
   alsoCalled: string[];
   department: string; // department slug
   family: string;
+  /** Page title for search results, when the searched words differ from the device name. At most 41 characters shows in full. */
+  seoTitle?: string;
   /** Master one-line definition. */
   short: string;
   whyUsed: string[];

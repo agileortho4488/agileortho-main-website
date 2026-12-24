@@ -55,7 +55,8 @@ const WARM = new Set(['total-knee-implant']);
 type Props = { params: Promise<{ slug: string }> };
 
 /** Search results cut titles at about 60 characters (with " | Agile Healthcare"): drop the alias, then the city, to fit. */
-const titleFor = (name: string, aka: string[]) => {
+const titleFor = ({ name, alsoCalled: aka, seoTitle }: Device) => {
+  if (seoTitle) return seoTitle;
   const fits = (t: string) => t.length + ` | ${site.name}`.length <= 60;
   const full = `${name}${aka.length ? ` (${aka[aka.length - 1]})` : ''} in Hyderabad`;
   return fits(full) ? full : fits(`${name} in Hyderabad`) ? `${name} in Hyderabad` : name;
@@ -108,10 +109,10 @@ export async function generateMetadata({ params }: Props): Promise<Metadata> {
     : `${d.short} Supplied to hospitals in Telangana.`;
   const img = hasOg(d.slug) ? { url: ogFile(d.slug), alt: d.image?.alt ?? d.name, width: 1200, height: 630 } : d.image ? { url: d.image.src, alt: d.image.alt, width: d.image.width, height: d.image.height } : undefined;
   return {
-    title: titleFor(d.name, d.alsoCalled),
+    title: titleFor(d),
     description,
     alternates: { canonical: `/devices/${d.slug}` },
-    openGraph: og(`/devices/${d.slug}`, `${titleFor(d.name, d.alsoCalled)} | ${site.name}`, description, img),
+    openGraph: og(`/devices/${d.slug}`, `${titleFor(d)} | ${site.name}`, description, img),
   };
 }
 
@@ -188,7 +189,7 @@ export default async function DevicePage({ params }: Props) {
       <JsonLd
         data={graph(
           medicalDevice(d),
-          webPage(path, `${titleFor(d.name, d.alsoCalled)} | ${site.name}`, 'MedicalWebPage', {
+          webPage(path, `${titleFor(d)} | ${site.name}`, 'MedicalWebPage', {
             about: { '@id': `${url(path)}#device` },
             reviewedBy: orgRef,
             dateModified: updatedOf(d),
