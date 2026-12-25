@@ -1297,6 +1297,7 @@ export const devicesFull_care_lab: Device[] = [
     whyUsed: [
       'A surgical clipper cuts hair close to the skin, where hair needs to be removed before an operation.',
       'It does not shave the skin, so the skin is not cut.',
+      'A cordless clipper charges on a stand. It works on coarse or fine hair, wet or dry.',
       'The hospital policy decides when hair is removed, and where.',
     ],
     howUsed: [
@@ -1306,11 +1307,11 @@ export const devicesFull_care_lab: Device[] = [
     ],
     sizes: [
       { label: 'Item', value: 'Clipper handle, blade heads, or both' },
-      { label: 'Blade', value: 'General blade, or a blade for small or curved areas; varies by clipper' },
+      { label: 'Blade', value: 'Universal blade for most areas, or neuro blade for the head; varies by clipper' },
       { label: 'Quantity', value: 'How many blade heads' },
     ],
     inSet: [
-      { title: 'Machine', items: ['Clipper handle with battery and charger, if asked for'] },
+      { title: 'Machine', items: ['Cordless clipper handle with charging stand, if asked for'] },
       { title: 'Devices', items: ['Single-use blade heads, each in its own pack'] },
       PAPER_PACK,
     ],
@@ -1332,8 +1333,12 @@ export const devicesFull_care_lab: Device[] = [
         a: 'As close to the operation as possible, and only if the hair is in the way. Many hospitals do it outside the operating room, so loose hair stays out of theatre. The hospital policy decides.' },
       { q: 'How do we choose a surgical clipper?',
         a: 'Check that the handle can be wiped or washed as your infection control policy asks, how long the battery runs, and if single-use blade heads are easy to get. Blade heads fit only their own handle.' },
+      { q: 'What is the difference between a universal blade and a neuro blade?',
+        a: 'A universal blade is for most parts of the body. A neuro blade is for hair on the head, before brain or skull surgery. Both are single use. The blade must match the clipper handle.' },
+      { q: 'Do you supply surgical clippers to hospitals in Telangana?',
+        a: 'Yes. We supply cordless surgical clippers with a charging stand, and single-use universal and neuro blades, to hospitals in Telangana. Send how many handles and blades you need on WhatsApp.' },
     ],
-    updatedOn: '2026-12-24',
+    updatedOn: '2026-12-25',
     related: ['skin-preparation-solution', 'incise-drape', 'surgical-drape'],
     tellUs: 'Tell us: the clipper you use, blade type, and how many blade heads.',
   },
