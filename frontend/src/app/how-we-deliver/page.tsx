@@ -10,7 +10,7 @@ import Breadcrumb from '@/components/Breadcrumb';
 const path = '/how-we-deliver';
 const title = 'Surgical set delivery in Hyderabad, Telangana';
 const description =
-  'We pack every size and instrument on the set list in LB Nagar, Hyderabad, deliver the set to your CSSD or theatre and collect it after the case. Telangana only.';
+  'Our sets go out with a printed item list. We pack in LB Nagar, Hyderabad, deliver the set to your CSSD or theatre and collect it after the case. Telangana only.';
 
 export const metadata: Metadata = {
   title,
@@ -20,7 +20,7 @@ export const metadata: Metadata = {
 };
 
 // Page copy. The FAQPage JSON-LD is built from the same strings, so visible text and schema match word for word.
-const packed = 'Each set has the sizes on its printed set list and the instruments to place each device. The printed set list travels with the set, so your theatre staff can check it.';
+const packed = 'Our sets go out with a printed item list. Before the case, your theatre staff can check the set against this list.';
 // Who sterilises what: two rows, then one line. The FAQ answer is built from the same strings.
 // The CSSD line, word for word (MASTER_SPEC G).
 const sterilise = 'Implants in sealed sterile packs are used as packed. They are never re-sterilised. Your CSSD sterilises the reusable instruments and any implants supplied non-sterile, before the case. Check each label.';
@@ -97,7 +97,7 @@ export default function HowWeDeliver() {
                 <span className={s.r3}>Collected.</span>
               </span>
             </h1>
-            <p className={`${s.sub} ${s.r4}`}>We pack every size and instrument on the set list, bring it to your CSSD or operating theatre, and collect it after the case.</p>
+            <p className={`${s.sub} ${s.r4}`}>We pack the set, bring it to your CSSD or operating theatre, and collect it after the case.</p>
             <div className={`${s.cta} ${s.r4}`}>
               <a href={bookLink} className={s.btnRose}>Ask on WhatsApp {site.whatsapp.display} <span aria-hidden="true">&rarr;</span></a>
               <a href={`tel:${site.dispatch.tel}`} className={`${s.telPill} ${s.glass}`}>
@@ -109,7 +109,7 @@ export default function HowWeDeliver() {
           </div>
           <figure className={`${s.photo} ${s.r3}`}>
             <img src="/images/orthopaedic-instrument-trays.jpg" width={1600} height={1067} alt="Surgical instrument sets, ready for a case" />
-            <figcaption className={s.photoCap}>A packed set: every size on the printed set list.</figcaption>
+            <figcaption className={s.photoCap}>Our sets go out with a printed item list.</figcaption>
           </figure>
         </section>
       </div>

@@ -90,7 +90,7 @@ const useLine = (name: string, short: string) => {
 
 // Master wording for the three delivery lines; How we deliver copies them.
 const STEPS = [
-  'We pack the full set: the sizes on its printed set list and the instruments to place each device.',
+  'We pack the set. It goes out with a printed item list.',
   'Our rider brings the set to your CSSD or operating theatre, as your hospital asks.',
   'Our rider collects the set after the case, once your hospital has decontaminated the used instruments.',
 ];
