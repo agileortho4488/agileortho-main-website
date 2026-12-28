@@ -272,6 +272,9 @@ const base: Device[] = [
   row('Periosteal elevator', ['bone elevator', 'raspatory'], 'orthopaedics', 'Orthopaedic instruments', 'A periosteal elevator is a steel instrument with a flat blunt blade. The surgeon uses it to lift the thin skin of the bone (periosteum) and muscle off the bone.'),
   row('Bone rongeur', ['bone nibbler', 'rongeur forceps'], 'orthopaedics', 'Orthopaedic instruments', 'A bone rongeur is a strong steel forceps with cup-shaped jaws. The surgeon uses it to bite off and remove small pieces of bone.'),
   row('Bone impactor', ['graft impactor', 'bone punch'], 'orthopaedics', 'Orthopaedic instruments', 'A bone impactor is a steel rod with a flat or shaped tip. The surgeon taps it with a mallet to push bone graft, bone pieces or an implant firmly into place.'),
+  row('Broken screw extractor', ['screw extractor', 'screw removal set'], 'orthopaedics', 'Orthopaedic instruments', 'A broken screw extractor is a steel instrument that grips a bone screw with a worn or broken head, so the surgeon can turn it out of the bone.'),
+  row('Orthopaedic screwdriver', ['bone screwdriver', 'hex screwdriver'], 'orthopaedics', 'Orthopaedic instruments', 'An orthopaedic screwdriver is a steel instrument that turns a bone screw in or out. Its tip fits the shape in the screw head.'),
+  row('Bone awl', ['orthopaedic awl', 'entry awl'], 'orthopaedics', 'Orthopaedic instruments', 'A bone awl is a pointed steel instrument that the surgeon pushes or turns by hand to make a starting hole in bone.'),
 ];
 
 // Full device pages. A device with a page has its FAQ written and checked.

@@ -6,6 +6,7 @@ import type { Device } from './devices';
 const ADDED = '2026-12-13';
 const ADDED_14 = '2026-12-14';
 const ADDED_22 = '2026-12-22';
+const ADDED_28 = '2026-12-28';
 const NOTE = 'Delivery note';
 const LOT_PACK = 'Lot number and expiry date printed on each pack';
 const PACKS = 'Each pack is sealed, dry and in date.';
@@ -898,5 +899,158 @@ export const devicesFull_more: Device[] = [
     related: ['bone-graft-substitute', 'osteotome', 'knee-replacement-instrument-set', 'hip-replacement-instrument-set'],
     tellUs: 'Tell us: the tip shapes and sizes, straight or angled, lengths, and how many.',
     updatedOn: ADDED_22,
+  },
+  // ---------------- Orthopaedic instruments (added 28-Dec-2026) ----------------
+  {
+    slug: 'broken-screw-extractor',
+    name: 'Broken screw extractor',
+    alsoCalled: ['screw extractor', 'screw removal set', 'broken screw removal set', 'implant removal set', 'stripped screw extractor', 'hollow mill'],
+    department: 'orthopaedics',
+    family: 'Orthopaedic instruments',
+    short: 'A broken screw extractor is a steel instrument that grips a bone screw with a worn or broken head, so the surgeon can turn it out of the bone.',
+    whyUsed: [
+      'A normal screwdriver cannot turn a screw when the head is worn (stripped) or broken off. An extractor grips the screw in another way.',
+      'A conical extraction screw has a left-hand thread. It bites into the worn head and turns the screw out.',
+      'A hollow mill is a tube with teeth. It cuts a thin ring of bone around a broken screw shaft, so an instrument can grip the shaft.',
+      'The surgeon uses it when plates, nails or screws come out, or when a screw breaks during an operation.',
+    ],
+    howUsed: [
+      'The surgeon clears bone and soft tissue from the screw head and tries the correct screwdriver first.',
+      'For a worn head, the surgeon turns the conical extraction screw anticlockwise into the head until it grips and the bone screw turns out.',
+      'For a broken shaft, the surgeon uses a hollow mill, then an extraction tube or pliers to turn the shaft out.',
+      'After the case the set goes to the CSSD for cleaning, sterilising and a check of the tips and teeth.',
+    ],
+    sizes: [
+      { label: 'Screw to remove', value: 'Diameter in mm, for example 2.0, 2.7, 3.5, 4.0, 4.5, 5.0 or 6.5 mm' },
+      { label: 'Screw head', value: 'Hex, star, cross or slot; worn, or broken off' },
+      { label: 'Type', value: 'Conical extraction screw, hollow mill, extraction pliers, or a full set' },
+      { label: 'Handle', value: 'T-handle or quick coupling' },
+    ],
+    inSet: [
+      { title: 'Instruments', items: [
+        'Conical extraction screws in the planned sizes',
+        'Hollow mills in the planned sizes, if asked for',
+        'Extraction pliers and T-handle, if asked for',
+        'Screwdriver shafts, if asked for',
+      ] },
+      { title: 'Paperwork', items: [NOTE] },
+    ],
+    checks: [
+      'The extractor sizes match the screws that must come out.',
+      'The tips, threads and teeth are sharp, with no chips or cracks.',
+      'The shafts fit the T-handle or the quick coupling.',
+      CSSD,
+    ],
+    faq: [
+      { q: 'What is a broken screw extractor?',
+        a: 'A broken screw extractor is a reusable steel instrument that grips a bone screw with a worn or broken head, so the surgeon can turn it out. It often comes in a set with several sizes.' },
+      { q: 'When is a broken screw extractor used?',
+        a: 'When a plate, nail or screw must come out and the normal screwdriver does not grip, or when a screw breaks in the bone. The treating surgeon decides if the screw must come out.' },
+      { q: 'What is the difference between a conical extraction screw and a hollow mill?',
+        a: 'A conical extraction screw goes into a worn screw head and turns the screw out. A hollow mill goes around a broken screw shaft and cuts a thin ring of bone, so an instrument can grip the shaft.' },
+      { q: 'Do you supply broken screw extractors to hospitals in Telangana?',
+        a: 'Yes. We supply broken screw extractors to hospitals in Telangana, as single instruments or as a set. Send the screw sizes, the head type and the surgery date on WhatsApp.' },
+    ],
+    related: ['orthopaedic-screwdriver', 'orthopaedic-drill-bit', 'plating-instrument-set', 'nailing-instrument-set'],
+    tellUs: 'Tell us: the screw diameter, the head type, worn or broken off, the implant in the bone if known, and the surgery date.',
+    updatedOn: ADDED_28,
+  },
+  {
+    slug: 'orthopaedic-screwdriver',
+    name: 'Orthopaedic screwdriver',
+    alsoCalled: ['bone screwdriver', 'hex screwdriver', 'hexagonal screwdriver', 'star screwdriver', 'cannulated screwdriver', 'torque limiting screwdriver', 'orthopedic screwdriver'],
+    department: 'orthopaedics',
+    family: 'Orthopaedic instruments',
+    short: 'An orthopaedic screwdriver is a steel instrument that turns a bone screw in or out. Its tip fits the shape in the screw head.',
+    whyUsed: [
+      'Bone screws hold plates, nails and bone pieces. The surgeon needs a driver with a tip that fits the screw head exactly.',
+      'A tip that does not fit can slip and wear the screw head. A worn head makes the screw hard to take out later.',
+      'A cannulated (hollow) screwdriver goes over a guide wire, for cannulated screws.',
+      'A torque limiting screwdriver stops turning at a set force. It is used with many locking screws.',
+    ],
+    howUsed: [
+      'The surgeon drills the hole, measures the depth and picks the screw length.',
+      'The screwdriver tip goes fully into the screw head. The surgeon turns the screw in by hand, in line with the hole.',
+      'After the case the screwdriver goes to the CSSD for cleaning, sterilising and a check of the tip.',
+    ],
+    sizes: [
+      { label: 'Tip shape', value: 'Hex, star, cross or slot' },
+      { label: 'Screw size', value: 'For example 1.5, 2.0, 2.7, 3.5, 4.5 or 6.5 mm screws' },
+      { label: 'Type', value: 'Solid, cannulated (hollow), flexible, self-holding or torque limiting' },
+      { label: 'Handle', value: 'Fixed handle, or a shaft for quick coupling' },
+      { label: 'Length', value: 'In mm, for example 150 mm to 250 mm' },
+    ],
+    inSet: [
+      { title: 'Instruments', items: ['Screwdrivers or screwdriver shafts in the planned sizes, alone or as part of an instrument set', 'Quick coupling handle, if asked for'] },
+      { title: 'Paperwork', items: [NOTE] },
+    ],
+    checks: [
+      'The tip shape and size fit the screws in the implant set. Try one screw before the case.',
+      'The tip edges are sharp and not rounded or twisted.',
+      'A cannulated screwdriver is clear inside and the guide wire passes through.',
+      CSSD,
+    ],
+    faq: [
+      { q: 'What is an orthopaedic screwdriver?',
+        a: 'An orthopaedic screwdriver is a reusable steel instrument that turns bone screws in or out. The tip is hex, star, cross or slot, to fit the screw head.' },
+      { q: 'When is an orthopaedic screwdriver used?',
+        a: 'In plate, nail and screw operations on bone, and when the implants come out. The surgeon uses the screwdriver that fits the screw system.' },
+      { q: 'Which screwdriver size fits a 3.5 mm or a 4.5 mm bone screw?',
+        a: 'The screw diameter is not the tip size. Many standard 3.5 mm screws with a hex head take a 2.5 mm hex tip, and many 4.5 mm screws take a 3.5 mm hex tip. Star heads and other systems are different, so check the screw system before the case.' },
+      { q: 'Do you supply orthopaedic screwdrivers to hospitals in Telangana?',
+        a: 'Yes. We supply hex, star, cannulated and torque limiting screwdrivers to hospitals in Telangana, alone or as part of an instrument set. Send the screw size, tip shape and how many on WhatsApp.' },
+    ],
+    related: ['broken-screw-extractor', 'orthopaedic-drill-bit', 'cortical-screw', 'locking-screw'],
+    tellUs: 'Tell us: the screw size and system, tip shape, solid or cannulated, fixed handle or quick coupling, and how many.',
+    updatedOn: ADDED_28,
+  },
+  {
+    slug: 'bone-awl',
+    name: 'Bone awl',
+    alsoCalled: ['orthopaedic awl', 'entry awl', 'curved bone awl', 'cannulated awl', 'T-handle awl', 'microfracture awl'],
+    department: 'orthopaedics',
+    family: 'Orthopaedic instruments',
+    short: 'A bone awl is a pointed steel instrument that the surgeon pushes or turns by hand to make a starting hole in bone.',
+    whyUsed: [
+      'The outer layer of bone is hard and smooth. A starting hole stops a wire, nail or screw from slipping.',
+      'An entry awl opens the bone at the start of a nailing operation, so the guide wire and the nail can go in.',
+      'A cannulated (hollow) awl goes over a guide wire.',
+      'A microfracture awl has a small angled tip. The surgeon uses it in keyhole joint surgery to make small holes in bare bone.',
+    ],
+    howUsed: [
+      'The surgeon puts the tip on the planned entry point, often with an X-ray check.',
+      'The surgeon pushes and turns the handle until the tip goes through the hard outer bone.',
+      'After the case the awl goes to the CSSD for cleaning, sterilising and a check of the tip.',
+    ],
+    sizes: [
+      { label: 'Tip', value: 'Straight or curved; round or diamond point; microfracture tips by angle, for example 30, 45 or 90 degrees' },
+      { label: 'Type', value: 'Solid or cannulated (hollow); with or without an eye hole' },
+      { label: 'Bone', value: 'For example femur, tibia, humerus, or radius and ulna' },
+      { label: 'Handle', value: 'T-handle or straight handle' },
+      { label: 'Quantity', value: 'How many of each type' },
+    ],
+    inSet: [
+      { title: 'Instruments', items: ['Bone awls in the planned types, alone or as part of an instrument set'] },
+      { title: 'Paperwork', items: [NOTE] },
+    ],
+    checks: [
+      'The tip shape, curve and type match the request.',
+      'The tip is sharp and not bent. The handle is firm.',
+      'A cannulated awl is clear inside and the planned guide wire passes through.',
+      CSSD,
+    ],
+    faq: [
+      { q: 'What is a bone awl?',
+        a: 'A bone awl is a reusable steel instrument with a sharp point and a handle. The surgeon pushes and turns it by hand to make a starting hole in bone.' },
+      { q: 'When is a bone awl used?',
+        a: 'At the start of a nailing operation to open the bone, before some screws and wires, and in some keyhole joint operations. The treating surgeon chooses the type.' },
+      { q: 'What is the difference between a bone awl and a drill bit?',
+        a: 'A bone awl is turned by hand and makes a starting hole. A drill bit fits a power drill or a hand drill and makes a straight hole of an exact diameter.' },
+      { q: 'Do you supply bone awls to hospitals in Telangana?',
+        a: 'Yes. We supply straight, curved and cannulated bone awls to hospitals in Telangana, alone or as part of an instrument set. Send the type, the bone and how many on WhatsApp.' },
+    ],
+    related: ['nailing-instrument-set', 'orthopaedic-drill-bit', 'elastic-nail', 'osteotome'],
+    tellUs: 'Tell us: straight or curved, solid or cannulated, the bone, the handle type, and how many.',
+    updatedOn: ADDED_28,
   },
 ];
